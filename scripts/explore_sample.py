@@ -3,6 +3,12 @@ import pandas as pd  # helps import pandas library for data manipulation and ana
 df = pd.read_csv("data/rba-dataset/rba-dataset.csv", nrows=100000)
 # reads the CSV file + stores it in DataFrame "df"
 
+df["Login Timestamp"] = pd.to_datetime(df["Login Timestamp"])
+# proper datetime. without this, pandas sees the timestamp as either
+# plain text or a big number.
+# neither works as a time.
+# note: works for str
+
 LABEL_WIDTH = 35
 # so the ':' looks nicer
 
@@ -46,3 +52,10 @@ logins = df["User ID"].value_counts()
 
 print(f"{avg_log_lbl:<{LABEL_WIDTH}}: {logins.mean():.2f}")
 print(f"{lg_log_lbl:<{LABEL_WIDTH}}: {logins.max()}")
+
+print("--------------------------------")
+erl_lbl = "Earliest login time"
+ltt_lbl = "Latest login time"
+timestamp = df["Login Timestamp"]
+print(f"{erl_lbl:<{LABEL_WIDTH}}: {timestamp.min()}")
+print(f"{ltt_lbl:<{LABEL_WIDTH}}: {timestamp.max()}")
