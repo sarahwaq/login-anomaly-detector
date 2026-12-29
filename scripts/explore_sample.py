@@ -59,3 +59,5 @@ ltt_lbl = "Latest login time"
 timestamp = df["Login Timestamp"]
 print(f"{erl_lbl:<{LABEL_WIDTH}}: {timestamp.min()}")
 print(f"{ltt_lbl:<{LABEL_WIDTH}}: {timestamp.max()}")
+print("--------------------------------")
+print(df['Device Type'].value_counts(dropna=False))
